@@ -19,14 +19,6 @@ public class DayX extends Day2024 {
         new DayX(testInput2()).printPart2(2);
     }
 
-    private static String testInput1() {
-        return null;
-    }
-
-    private static String testInput2() {
-        return testInput1();
-    }
-
     @Override
     protected Object part1() {
         return null;
@@ -35,5 +27,13 @@ public class DayX extends Day2024 {
     @Override
     protected Object part2() {
         return null;
+    }
+
+    private static String testInput1() {
+        return null;
+    }
+
+    private static String testInput2() {
+        return testInput1();
     }
 }
