@@ -20,8 +20,8 @@ public class Day1 extends Day2026 {
 
     public static void main(String[] args) {
         new Day1().printParts();
-        new Day1(testInput1()).printPart1(1);
-        new Day1(testInput2()).printPart2(2);
+        new Day1(testInput1()).printPart1(36376469L);
+        new Day1(testInput2()).printPart2(284762202L);
     }
 
     @Override
