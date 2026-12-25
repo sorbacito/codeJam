@@ -1,5 +1,7 @@
 package com.sorbac.adventOfCode.common;
 
+import java.util.stream.Stream;
+
 public enum Direction {
     UP(0), RIGHT(1), DOWN(2), LEFT(3);
 
@@ -29,5 +31,28 @@ public enum Direction {
             case 3 -> LEFT;
             default -> throw new IllegalStateException("Unexpected value: " + value);
         };
+    }
+
+    public static Direction of(char c) {
+        return switch (c) {
+            case '^' -> UP;
+            case '>' -> RIGHT;
+            case 'v' -> DOWN;
+            case '<' -> LEFT;
+            default -> throw new IllegalStateException("Unexpected char: " + c);
+        };
+    }
+
+    public char toChar() {
+        return switch (this) {
+            case UP -> '^';
+            case RIGHT -> '>';
+            case DOWN -> 'v';
+            case LEFT -> '<';
+        };
+    }
+
+    public static Stream<Direction> streamOfValues() {
+        return Stream.of(Direction.values());
     }
 }

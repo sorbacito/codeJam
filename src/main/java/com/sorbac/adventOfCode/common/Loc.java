@@ -1,8 +1,23 @@
 package com.sorbac.adventOfCode.common;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public record Loc(long x, long y) {
+    public static Loc of(int row, int col) {
+        return new Loc(col, row);
+    }
+
+    public static Loc of(long row, long col) {
+        return new Loc(col, row);
+    }
+
     public static Loc parse(String location) {
-        String[] split = location.split(",");
+        return parse(location, ",");
+    }
+
+    public static Loc parse(String location, String separator) {
+        String[] split = location.split(separator);
         return new Loc(Long.parseLong(split[0]), Long.parseLong(split[1]));
     }
 
@@ -22,6 +37,14 @@ public record Loc(long x, long y) {
             case RIGHT -> right(steps);
         };
 
+    }
+
+    public Loc moveTimes(Loc direction, int times) {
+        Loc newDir = new Loc(this.x, this.y);
+        for (int i = 0; i < times; i++) {
+            newDir = newDir.add(direction);
+        }
+        return newDir;
     }
 
     public Loc move(Direction direction) {
@@ -65,7 +88,28 @@ public record Loc(long x, long y) {
         return new Loc(x, y - steps);
     }
 
+    public Loc add(Loc other) {
+        return new Loc(x + other.x, y + other.y);
+    }
+
+    public Loc subtract(Loc other) {
+        return new Loc(x - other.x, y - other.y);
+    }
+
     public int manhattanDistance(Loc other) {
         return (int) (Math.abs(x - other.x) + Math.abs(y - other.y));
+    }
+
+    public Set<Loc> getLocsWithinManhattanDistance(int distance) {
+        Set<Loc> result = new HashSet<>();
+        for (int row = (int) this.row() - distance; row <= this.row() + distance; row++) {
+            for (int col = (int) this.col() - distance; col <= this.col() + distance; col++) {
+                Loc newLoc = Loc.of(row, col);
+                if (this.manhattanDistance(newLoc) <= distance) {
+                    result.add(newLoc);
+                }
+            }
+        }
+        return result;
     }
 }

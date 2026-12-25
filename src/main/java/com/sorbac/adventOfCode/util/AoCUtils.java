@@ -47,4 +47,12 @@ public enum AoCUtils {
         combinations = newCombinations;
         return combinations;
     }
+
+    public static int numberOfDigits(int number) {
+        return String.valueOf(number).length();
+    }
+
+    public static int numberOfDigits(long number) {
+        return String.valueOf(number).length();
+    }
 }

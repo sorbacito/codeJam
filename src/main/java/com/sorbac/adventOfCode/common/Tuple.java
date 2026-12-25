@@ -2,6 +2,8 @@ package com.sorbac.adventOfCode.common;
 
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 public class Tuple<A, B, C> {
     private final A a;
@@ -22,5 +24,9 @@ public class Tuple<A, B, C> {
 
     public C c() {
         return getC();
+    }
+
+    public List<Object> asList() {
+        return List.of(a, b, c);
     }
 }
