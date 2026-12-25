@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      # The Kotlin plugin and stdlib must stay on the same version
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin*"
+      # jgrapht-core and jgrapht-io share one version property
+      jgrapht:
+        patterns:
+          - "org.jgrapht:*"
+      # Major updates of other dependencies get individual pull requests
+      gradle-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
